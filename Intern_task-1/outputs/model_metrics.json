@@ -1,0 +1,338 @@
+{
+  "generated_at": "2026-06-25T15:47:34.347753",
+  "dataset": {
+    "total_employees": 1500,
+    "train_size": 1200,
+    "test_size": 300,
+    "total_events": 556,
+    "total_censored": 944,
+    "feature_count": 21,
+    "features": [
+      "Age",
+      "JobLevel",
+      "YearsAtCompany",
+      "Salary",
+      "PerformanceRating",
+      "PromotionCount",
+      "TrainingHours",
+      "DistanceFromHome",
+      "JobSatisfaction",
+      "WorkLifeBalance",
+      "ManagerSatisfaction",
+      "Gender_enc",
+      "Overtime_enc",
+      "StockOptions_enc",
+      "DaysSinceLastPromotion",
+      "OvertimeDaysPerMonth",
+      "MonthsSinceLastPromotion",
+      "MaritalStatus_Married",
+      "MaritalStatus_Single",
+      "WorkArrangement_Office",
+      "WorkArrangement_Remote"
+    ]
+  },
+  "cox_ph": {
+    "train_c_index": 0.9858,
+    "test_c_index": 0.9844,
+    "train_ibs": 0.0065,
+    "test_ibs": 0.0113,
+    "train_time_seconds": 0.3,
+    "cv_mean": 0.9848,
+    "cv_std": 0.0015,
+    "cv_fold_scores": [
+      0.9863,
+      0.984,
+      0.9831,
+      0.9837,
+      0.9869
+    ],
+    "penalizer": 0.001,
+    "hazard_ratios": [
+      {
+        "feature": "YearsAtCompany",
+        "coefficient": -14.9536,
+        "hazard_ratio": 0.0,
+        "hr_ci_lower": 0.0,
+        "hr_ci_upper": 0.0,
+        "p_value": 0.0,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 100.0%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "Salary",
+        "coefficient": -0.4942,
+        "hazard_ratio": 0.6101,
+        "hr_ci_lower": 0.4782,
+        "hr_ci_upper": 0.7783,
+        "p_value": 0.0001,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 39.0%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "JobSatisfaction",
+        "coefficient": -0.4362,
+        "hazard_ratio": 0.6465,
+        "hr_ci_lower": 0.5851,
+        "hr_ci_upper": 0.7143,
+        "p_value": 0.0,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 35.3%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "WorkLifeBalance",
+        "coefficient": -0.3417,
+        "hazard_ratio": 0.7106,
+        "hr_ci_lower": 0.6454,
+        "hr_ci_upper": 0.7823,
+        "p_value": 0.0,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 28.9%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "ManagerSatisfaction",
+        "coefficient": -0.2592,
+        "hazard_ratio": 0.7717,
+        "hr_ci_lower": 0.7011,
+        "hr_ci_upper": 0.8494,
+        "p_value": 0.0,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 22.8%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "PerformanceRating",
+        "coefficient": -0.1651,
+        "hazard_ratio": 0.8478,
+        "hr_ci_lower": 0.7707,
+        "hr_ci_upper": 0.9325,
+        "p_value": 0.0007,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 15.2%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "StockOptions_enc",
+        "coefficient": -0.1451,
+        "hazard_ratio": 0.8649,
+        "hr_ci_lower": 0.7834,
+        "hr_ci_upper": 0.9549,
+        "p_value": 0.0041,
+        "significance": "Significant",
+        "interpretation": "Decreases resignation hazard by 13.5%. Employees with higher values are less likely to leave."
+      },
+      {
+        "feature": "Age",
+        "coefficient": -0.1085,
+        "hazard_ratio": 0.8971,
+        "hr_ci_lower": 0.751,
+        "hr_ci_upper": 1.0717,
+        "p_value": 0.2315,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.2315)."
+      },
+      {
+        "feature": "MaritalStatus_Married",
+        "coefficient": 0.0705,
+        "hazard_ratio": 1.073,
+        "hr_ci_lower": 0.9082,
+        "hr_ci_upper": 1.2678,
+        "p_value": 0.4078,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.4078)."
+      },
+      {
+        "feature": "TrainingHours",
+        "coefficient": -0.0461,
+        "hazard_ratio": 0.9549,
+        "hr_ci_lower": 0.8665,
+        "hr_ci_upper": 1.0523,
+        "p_value": 0.352,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.3520)."
+      },
+      {
+        "feature": "WorkArrangement_Office",
+        "coefficient": 0.0357,
+        "hazard_ratio": 1.0363,
+        "hr_ci_lower": 0.9372,
+        "hr_ci_upper": 1.146,
+        "p_value": 0.4865,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.4865)."
+      },
+      {
+        "feature": "Overtime_enc",
+        "coefficient": 0.0351,
+        "hazard_ratio": 1.0357,
+        "hr_ci_lower": 0.9428,
+        "hr_ci_upper": 1.1377,
+        "p_value": 0.4646,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.4646)."
+      },
+      {
+        "feature": "PromotionCount",
+        "coefficient": 0.0287,
+        "hazard_ratio": 1.0292,
+        "hr_ci_lower": 0.9039,
+        "hr_ci_upper": 1.1717,
+        "p_value": 0.6642,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.6642)."
+      },
+      {
+        "feature": "MaritalStatus_Single",
+        "coefficient": 0.0278,
+        "hazard_ratio": 1.0282,
+        "hr_ci_lower": 0.8689,
+        "hr_ci_upper": 1.2168,
+        "p_value": 0.7458,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.7458)."
+      },
+      {
+        "feature": "Gender_enc",
+        "coefficient": -0.0273,
+        "hazard_ratio": 0.973,
+        "hr_ci_lower": 0.8849,
+        "hr_ci_upper": 1.0699,
+        "p_value": 0.5723,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.5723)."
+      },
+      {
+        "feature": "WorkArrangement_Remote",
+        "coefficient": 0.0219,
+        "hazard_ratio": 1.0221,
+        "hr_ci_lower": 0.9153,
+        "hr_ci_upper": 1.1414,
+        "p_value": 0.6978,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.6978)."
+      },
+      {
+        "feature": "DistanceFromHome",
+        "coefficient": 0.0079,
+        "hazard_ratio": 1.0079,
+        "hr_ci_lower": 0.9053,
+        "hr_ci_upper": 1.1222,
+        "p_value": 0.8856,
+        "significance": "Not Significant",
+        "interpretation": "No statistically significant effect on resignation hazard (p=0.8856)."
+      }
+    ],
+    "calibration": [
+      {
+        "time": 6,
+        "predicted_mean": 0.964,
+        "predicted_median": 1.0,
+        "observed": 0.9633,
+        "n_at_risk": 300,
+        "calibration_error": 0.0007
+      },
+      {
+        "time": 12,
+        "predicted_mean": 0.8297,
+        "predicted_median": 1.0,
+        "observed": 0.916,
+        "n_at_risk": 261,
+        "calibration_error": 0.0863
+      },
+      {
+        "time": 18,
+        "predicted_mean": 0.671,
+        "predicted_median": 0.9999,
+        "observed": 0.8654,
+        "n_at_risk": 202,
+        "calibration_error": 0.1944
+      },
+      {
+        "time": 24,
+        "predicted_mean": 0.5997,
+        "predicted_median": 0.9984,
+        "observed": 0.7992,
+        "n_at_risk": 181,
+        "calibration_error": 0.1995
+      }
+    ]
+  },
+  "rsf": {
+    "train_c_index": 0.9449,
+    "test_c_index": 0.8772,
+    "train_ibs": 0.0418,
+    "test_ibs": 0.1284,
+    "train_time_seconds": 1.13,
+    "cv_mean": 0.8993,
+    "cv_std": 0.0153,
+    "cv_fold_scores": [
+      0.8924,
+      0.903,
+      0.886,
+      0.8876,
+      0.9274
+    ],
+    "n_estimators": 300,
+    "best_params": {
+      "n_estimators": 300,
+      "min_samples_split": 6,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "max_depth": null,
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "calibration": [
+      {
+        "time": 6,
+        "predicted_mean": 0.9557,
+        "predicted_median": 0.9979,
+        "observed": 0.9633,
+        "n_at_risk": 300,
+        "calibration_error": 0.0076
+      },
+      {
+        "time": 12,
+        "predicted_mean": 0.8691,
+        "predicted_median": 0.9829,
+        "observed": 0.916,
+        "n_at_risk": 261,
+        "calibration_error": 0.0469
+      },
+      {
+        "time": 18,
+        "predicted_mean": 0.8039,
+        "predicted_median": 0.943,
+        "observed": 0.8654,
+        "n_at_risk": 202,
+        "calibration_error": 0.0615
+      },
+      {
+        "time": 24,
+        "predicted_mean": 0.7511,
+        "predicted_median": 0.9018,
+        "observed": 0.7992,
+        "n_at_risk": 181,
+        "calibration_error": 0.0481
+      }
+    ]
+  },
+  "ensemble": {
+    "weights": {
+      "cox": 0.5622,
+      "rsf": 0.4378
+    },
+    "method": "weighted_average_by_test_c_index"
+  },
+  "best_model": "Cox PH",
+  "risk_thresholds": {
+    "critical_upper": 21.1,
+    "high_upper": 46.8,
+    "medium_upper": 73.2,
+    "method": "percentile_based",
+    "description": "Risk categories derived from quartiles of predicted median survival: Critical \u2264 P25 (21.1 mo), High = P25\u2013P50 (21.1\u201346.8 mo), Medium = P50\u2013P75 (46.8\u201373.2 mo), Low > P75 (73.2 mo)",
+    "percentiles": {
+      "p25": 21.1,
+      "p50": 46.8,
+      "p75": 73.2
+    }
+  },
+  "total_training_time": 19.44
+}

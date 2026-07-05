@@ -1,0 +1,12 @@
+{
+  "critical_upper": 21.1,
+  "high_upper": 46.8,
+  "medium_upper": 73.2,
+  "method": "percentile_based",
+  "description": "Risk categories derived from quartiles of predicted median survival: Critical \u2264 P25 (21.1 mo), High = P25\u2013P50 (21.1\u201346.8 mo), Medium = P50\u2013P75 (46.8\u201373.2 mo), Low > P75 (73.2 mo)",
+  "percentiles": {
+    "p25": 21.1,
+    "p50": 46.8,
+    "p75": 73.2
+  }
+}

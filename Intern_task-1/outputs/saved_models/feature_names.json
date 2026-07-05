@@ -1,0 +1,23 @@
+[
+  "Age",
+  "JobLevel",
+  "YearsAtCompany",
+  "Salary",
+  "PerformanceRating",
+  "PromotionCount",
+  "TrainingHours",
+  "DistanceFromHome",
+  "JobSatisfaction",
+  "WorkLifeBalance",
+  "ManagerSatisfaction",
+  "Gender_enc",
+  "Overtime_enc",
+  "StockOptions_enc",
+  "DaysSinceLastPromotion",
+  "OvertimeDaysPerMonth",
+  "MonthsSinceLastPromotion",
+  "MaritalStatus_Married",
+  "MaritalStatus_Single",
+  "WorkArrangement_Office",
+  "WorkArrangement_Remote"
+]

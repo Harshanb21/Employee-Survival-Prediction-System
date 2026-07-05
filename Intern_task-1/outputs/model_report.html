@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Evaluation Report — Employee Survival Prediction</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #080b1a; color: #e8ecf4; padding: 2rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { font-size: 1.8rem; color: #00d4ff; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.3rem; color: #b44aff; margin: 2rem 0 1rem; border-bottom: 1px solid #2a3055; padding-bottom: 0.5rem; }
+        h3 { font-size: 1.05rem; color: #00d4ff; margin: 1.5rem 0 0.5rem; }
+        .meta { color: #8890a8; font-size: 0.85rem; margin-bottom: 2rem; }
+        .card {
+            background: rgba(15,20,45,0.75); border: 1px solid rgba(60,80,160,0.25);
+            border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem;
+        }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .metric { text-align: center; padding: 1rem; }
+        .metric-value { font-size: 1.8rem; font-weight: 700; }
+        .metric-label { font-size: 0.78rem; color: #8890a8; text-transform: uppercase; letter-spacing: 1px; }
+        .winner { color: #2ee89e; }
+        .good { color: #2ee89e; }
+        .warn { color: #ffd93d; }
+        .bad { color: #ff3b5c; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.5rem; }
+        th { text-align: left; color: #00d4ff; padding: 8px 12px; border-bottom: 1px solid #2a3055; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 8px 12px; border-bottom: 1px solid rgba(60,80,160,0.1); }
+        .note { background: rgba(0,212,255,0.05); border-left: 3px solid #00d4ff; padding: 12px 16px; border-radius: 4px; font-size: 0.88rem; margin: 1rem 0; color: #a0b0d0; }
+        .warning { background: rgba(255,59,92,0.08); border-left: 3px solid #ff3b5c; padding: 12px 16px; border-radius: 4px; font-size: 0.88rem; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 Model Evaluation Report</h1>
+    <p class="meta">Employee Survival Prediction System | Generated: 2026-06-25 15:47:34</p>
+
+    <h2>1. Dataset Summary</h2>
+    <div class="card grid">
+        <div class="metric">
+            <div class="metric-value">1500</div>
+            <div class="metric-label">Total Employees</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">21</div>
+            <div class="metric-label">Features</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">556</div>
+            <div class="metric-label">Events (Resigned)</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">944</div>
+            <div class="metric-label">Censored (Active)</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">1200</div>
+            <div class="metric-label">Training Set</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value">300</div>
+            <div class="metric-label">Test Set</div>
+        </div>
+    </div>
+
+    <h2>2. Model Performance Comparison</h2>
+    <div class="card">
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Cox PH</th>
+                <th>Random Survival Forest</th>
+            </tr>
+            <tr>
+                <td>Train C-index</td>
+                <td>0.9858</td>
+                <td>0.9449</td>
+            </tr>
+            <tr>
+                <td><strong>Test C-index</strong></td>
+                <td><strong>0.9844</strong></td>
+                <td><strong>0.8772</strong></td>
+            </tr>
+            <tr>
+                <td>CV C-index (mean ± std)</td>
+                <td>0.9848 ± 0.0015</td>
+                <td>0.8993 ± 0.0153</td>
+            </tr>
+            <tr>
+                <td>Integrated Brier Score (test)</td>
+                <td>0.0113</td>
+                <td>0.1284</td>
+            </tr>
+            <tr>
+                <td>Training Time</td>
+                <td>0.3s</td>
+                <td>1.13s</td>
+            </tr>
+        </table>
+        <div class="note">
+            <strong>Best Model:</strong> Cox PH |
+            <strong>Ensemble Weights:</strong> Cox=0.5622, RSF=0.4378
+        </div>
+    </div>
+
+    <h2>3. Cross-Validation Results (5-Fold)</h2>
+    <div class="card">
+        <h3>Cox PH Fold Scores</h3>
+        <p style="color:#a0b0d0">0.9863, 0.984, 0.9831, 0.9837, 0.9869</p>
+        <p>Mean: <strong>0.9848</strong> ± 0.0015</p>
+
+        <h3>RSF Fold Scores</h3>
+        <p style="color:#a0b0d0">0.8924, 0.903, 0.886, 0.8876, 0.9274</p>
+        <p>Mean: <strong>0.8993</strong> ± 0.0153</p>
+    </div>
+
+    <h2>4. Cox PH Hazard Ratios</h2>
+    <div class="card">
+        <table>
+            <tr>
+                <th>Feature</th><th>Coefficient</th><th>Hazard Ratio</th>
+                <th>95% CI</th><th>p-value</th><th>Significance</th><th>Interpretation</th>
+            </tr>
+            
+        <tr>
+            <td>YearsAtCompany</td>
+            <td>-14.9536</td>
+            <td><strong>0.0</strong></td>
+            <td>[0.0, 0.0]</td>
+            <td>0.0</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 100.0%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>Salary</td>
+            <td>-0.4942</td>
+            <td><strong>0.6101</strong></td>
+            <td>[0.4782, 0.7783]</td>
+            <td>0.0001</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 39.0%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>JobSatisfaction</td>
+            <td>-0.4362</td>
+            <td><strong>0.6465</strong></td>
+            <td>[0.5851, 0.7143]</td>
+            <td>0.0</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 35.3%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>WorkLifeBalance</td>
+            <td>-0.3417</td>
+            <td><strong>0.7106</strong></td>
+            <td>[0.6454, 0.7823]</td>
+            <td>0.0</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 28.9%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>ManagerSatisfaction</td>
+            <td>-0.2592</td>
+            <td><strong>0.7717</strong></td>
+            <td>[0.7011, 0.8494]</td>
+            <td>0.0</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 22.8%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>PerformanceRating</td>
+            <td>-0.1651</td>
+            <td><strong>0.8478</strong></td>
+            <td>[0.7707, 0.9325]</td>
+            <td>0.0007</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 15.2%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>StockOptions_enc</td>
+            <td>-0.1451</td>
+            <td><strong>0.8649</strong></td>
+            <td>[0.7834, 0.9549]</td>
+            <td>0.0041</td>
+            <td style="color:#2ee89e">Significant</td>
+            <td style="font-size:0.85em">Decreases resignation hazard by 13.5%. Employees with higher values are less likely to leave.</td>
+        </tr>
+        <tr>
+            <td>Age</td>
+            <td>-0.1085</td>
+            <td><strong>0.8971</strong></td>
+            <td>[0.751, 1.0717]</td>
+            <td>0.2315</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.2315).</td>
+        </tr>
+        <tr>
+            <td>MaritalStatus_Married</td>
+            <td>0.0705</td>
+            <td><strong>1.073</strong></td>
+            <td>[0.9082, 1.2678]</td>
+            <td>0.4078</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.4078).</td>
+        </tr>
+        <tr>
+            <td>TrainingHours</td>
+            <td>-0.0461</td>
+            <td><strong>0.9549</strong></td>
+            <td>[0.8665, 1.0523]</td>
+            <td>0.352</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.3520).</td>
+        </tr>
+        <tr>
+            <td>WorkArrangement_Office</td>
+            <td>0.0357</td>
+            <td><strong>1.0363</strong></td>
+            <td>[0.9372, 1.146]</td>
+            <td>0.4865</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.4865).</td>
+        </tr>
+        <tr>
+            <td>Overtime_enc</td>
+            <td>0.0351</td>
+            <td><strong>1.0357</strong></td>
+            <td>[0.9428, 1.1377]</td>
+            <td>0.4646</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.4646).</td>
+        </tr>
+        <tr>
+            <td>PromotionCount</td>
+            <td>0.0287</td>
+            <td><strong>1.0292</strong></td>
+            <td>[0.9039, 1.1717]</td>
+            <td>0.6642</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.6642).</td>
+        </tr>
+        <tr>
+            <td>MaritalStatus_Single</td>
+            <td>0.0278</td>
+            <td><strong>1.0282</strong></td>
+            <td>[0.8689, 1.2168]</td>
+            <td>0.7458</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.7458).</td>
+        </tr>
+        <tr>
+            <td>Gender_enc</td>
+            <td>-0.0273</td>
+            <td><strong>0.973</strong></td>
+            <td>[0.8849, 1.0699]</td>
+            <td>0.5723</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.5723).</td>
+        </tr>
+        <tr>
+            <td>WorkArrangement_Remote</td>
+            <td>0.0219</td>
+            <td><strong>1.0221</strong></td>
+            <td>[0.9153, 1.1414]</td>
+            <td>0.6978</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.6978).</td>
+        </tr>
+        <tr>
+            <td>DistanceFromHome</td>
+            <td>0.0079</td>
+            <td><strong>1.0079</strong></td>
+            <td>[0.9053, 1.1222]</td>
+            <td>0.8856</td>
+            <td style="color:#8890a8">Not Significant</td>
+            <td style="font-size:0.85em">No statistically significant effect on resignation hazard (p=0.8856).</td>
+        </tr>
+        </table>
+    </div>
+
+    <h2>5. Calibration Analysis</h2>
+    <div class="card">
+        <h3>Cox PH Calibration</h3>
+        <table>
+            <tr><th>Time</th><th>Predicted Survival</th><th>Observed (KM)</th><th>Error</th><th>N at Risk</th></tr>
+            
+        <tr>
+            <td>6 months</td>
+            <td>0.964</td>
+            <td>0.9633</td>
+            <td style="color:#2ee89e">0.0007</td>
+            <td>300</td>
+        </tr>
+        <tr>
+            <td>12 months</td>
+            <td>0.8297</td>
+            <td>0.916</td>
+            <td style="color:#2ee89e">0.0863</td>
+            <td>261</td>
+        </tr>
+        <tr>
+            <td>18 months</td>
+            <td>0.671</td>
+            <td>0.8654</td>
+            <td style="color:#ff3b5c">0.1944</td>
+            <td>202</td>
+        </tr>
+        <tr>
+            <td>24 months</td>
+            <td>0.5997</td>
+            <td>0.7992</td>
+            <td style="color:#ff3b5c">0.1995</td>
+            <td>181</td>
+        </tr>
+        </table>
+        <h3>RSF Calibration</h3>
+        <table>
+            <tr><th>Time</th><th>Predicted Survival</th><th>Observed (KM)</th><th>Error</th><th>N at Risk</th></tr>
+            
+        <tr>
+            <td>6 months</td>
+            <td>0.9557</td>
+            <td>0.9633</td>
+            <td style="color:#2ee89e">0.0076</td>
+            <td>300</td>
+        </tr>
+        <tr>
+            <td>12 months</td>
+            <td>0.8691</td>
+            <td>0.916</td>
+            <td style="color:#2ee89e">0.0469</td>
+            <td>261</td>
+        </tr>
+        <tr>
+            <td>18 months</td>
+            <td>0.8039</td>
+            <td>0.8654</td>
+            <td style="color:#2ee89e">0.0615</td>
+            <td>202</td>
+        </tr>
+        <tr>
+            <td>24 months</td>
+            <td>0.7511</td>
+            <td>0.7992</td>
+            <td style="color:#2ee89e">0.0481</td>
+            <td>181</td>
+        </tr>
+        </table>
+    </div>
+
+    <h2>6. Risk Category Thresholds</h2>
+    <div class="card">
+        <p><strong>Method:</strong> percentile_based</p>
+        <p>Risk categories derived from quartiles of predicted median survival: Critical ≤ P25 (21.1 mo), High = P25–P50 (21.1–46.8 mo), Medium = P50–P75 (46.8–73.2 mo), Low > P75 (73.2 mo)</p>
+    </div>
+
+    <h2>7. Model Limitations</h2>
+    <div class="card">
+        <ul style="padding-left: 1.5rem; color: #a0b0d0;">
+            <li>Survival analysis assumes non-informative censoring — employees who are still active are assumed to resign eventually.</li>
+            <li>Cox PH assumes proportional hazards — the effect of each feature is constant over time. This may not hold for all features.</li>
+            <li>The model was trained on historical data and may not capture future organizational changes.</li>
+            <li>Predictions are probabilistic estimates, not deterministic outcomes.</li>
+            <li>Small sample sizes or low event rates may reduce model reliability.</li>
+            <li>SHAP explanations are approximations using KernelExplainer due to the non-standard RSF model interface.</li>
+        </ul>
+    </div>
+
+    <h2>8. Business Interpretation</h2>
+    <div class="card">
+        <p style="color:#a0b0d0">
+            The C-index measures how well the model ranks employees by resignation risk.
+            A C-index of 0.5 = random guessing, 1.0 = perfect ranking.
+            The Integrated Brier Score measures calibration accuracy — lower is better.
+            The hazard ratios indicate the multiplicative effect of each feature on the resignation hazard.
+            A hazard ratio > 1 means that feature increases risk; &lt; 1 means it decreases risk.
+            Risk categories are computed from the percentile distribution of predicted resignation timelines,
+            making them adaptive to the specific dataset rather than hardcoded.
+        </p>
+    </div>
+
+    <p class="meta" style="margin-top: 3rem; text-align: center;">
+        Total Training Time: 19.44s |
+        Report generated by Employee Survival Prediction System
+    </p>
+</div>
+</body>
+</html>

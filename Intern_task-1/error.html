@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang=en>
+  <head>
+    <title>OSError: [Errno 22] Invalid argument
+ // Werkzeug Debugger</title>
+    <link rel="stylesheet" href="?__debugger__=yes&amp;cmd=resource&amp;f=style.css">
+    <link rel="shortcut icon"
+        href="?__debugger__=yes&amp;cmd=resource&amp;f=console.png">
+    <script src="?__debugger__=yes&amp;cmd=resource&amp;f=debugger.js"></script>
+    <script>
+      var CONSOLE_MODE = false,
+          EVALEX = true,
+          EVALEX_TRUSTED = false,
+          SECRET = "LArwGbJ1QyNzjb2a0OKK";
+    </script>
+  </head>
+  <body style="background-color: #fff">
+    <div class="debugger">
+<h1>OSError</h1>
+<div class="detail">
+  <p class="errormsg">OSError: [Errno 22] Invalid argument
+</p>
+</div>
+<h2 class="traceback">Traceback <em>(most recent call last)</em></h2>
+<div class="traceback">
+  <h3></h3>
+  <ul><li><div class="frame" id="frame-2616239891376">
+  <h4>File <cite class="filename">"C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py"</cite>,
+      line <em class="line">230</em>,
+      in <code class="function">train_models</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">        </span>state[&#39;ensemble_weights&#39;] = train_result[&#39;ensemble_weights&#39;]</pre>
+<pre class="line before"><span class="ws">        </span>state[&#39;hazard_ratios&#39;] = train_result[&#39;metrics&#39;][&#39;cox&#39;].get(&#39;hazard_ratios&#39;, [])</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">        </span># 4. SHAP values (computed on the full feature matrix for global explainability)</pre>
+<pre class="line before"><span class="ws">        </span>logger.info(&#34;Computing SHAP values...&#34;)</pre>
+<pre class="line current"><span class="ws">        </span>shap_values, shap_X, explainer = compute_shap_values(train_result[&#39;rsf&#39;], X)
+<span class="ws">        </span>                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">        </span>state[&#39;shap_values&#39;] = shap_values</pre>
+<pre class="line after"><span class="ws">        </span>state[&#39;shap_X&#39;] = shap_X</pre>
+<pre class="line after"><span class="ws">        </span>state[&#39;shap_explainer&#39;] = explainer</pre>
+<pre class="line after"><span class="ws">        </span>logger.info(&#34;SHAP computation complete&#34;)</pre>
+<pre class="line after"><span class="ws"></span> </pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239893968">
+  <h4>File <cite class="filename">"C:\Users\harsh\OneDrive\Desktop\Intern_task-1\models\explainability.py"</cite>,
+      line <em class="line">92</em>,
+      in <code class="function">compute_shap_values</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">        </span>shap_X = X.sample(n=shap_sample_size, random_state=42)</pre>
+<pre class="line before"><span class="ws">    </span>else:</pre>
+<pre class="line before"><span class="ws">        </span>shap_X = X.copy()</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">    </span># nsamples=20 is sufficient for a rough global feature importance estimate</pre>
+<pre class="line current"><span class="ws">    </span>shap_values = explainer.shap_values(shap_X.values, nsamples=25)
+<span class="ws">    </span>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">    </span>return shap_values, shap_X, explainer</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span>def global_shap_plot(shap_values, X_shap):</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239894112">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\shap\explainers\_kernel.py"</cite>,
+      line <em class="line">267</em>,
+      in <code class="function">shap_values</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span>return out</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">        </span># explain the whole dataset</pre>
+<pre class="line before"><span class="ws">        </span>elif len(X.shape) == 2:</pre>
+<pre class="line before"><span class="ws">            </span>explanations = []</pre>
+<pre class="line current"><span class="ws">            </span>for i in tqdm(range(X.shape[0]), disable=kwargs.get(&#34;silent&#34;, False)):
+<span class="ws">            </span>         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">                </span>data = X[i:i + 1, :]</pre>
+<pre class="line after"><span class="ws">                </span>if self.keep_index:</pre>
+<pre class="line after"><span class="ws">                    </span>data = convert_to_instance_with_index(data, column_name, index_value[i:i + 1], index_name)</pre>
+<pre class="line after"><span class="ws">                </span>explanations.append(self.explain(data, **kwargs))</pre>
+<pre class="line after"><span class="ws">                </span>if kwargs.get(&#34;gc_collect&#34;, False):</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239894256">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\asyncio.py"</cite>,
+      line <em class="line">24</em>,
+      in <code class="function">__init__</code></h4>
+  <div class="source "><pre class="line before"><span class="ws"></span>class tqdm_asyncio(std_tqdm):</pre>
+<pre class="line before"><span class="ws">    </span>&#34;&#34;&#34;</pre>
+<pre class="line before"><span class="ws">    </span>Asynchronous-friendly version of tqdm.</pre>
+<pre class="line before"><span class="ws">    </span>&#34;&#34;&#34;</pre>
+<pre class="line before"><span class="ws">    </span>def __init__(self, iterable=None, *args, **kwargs):</pre>
+<pre class="line current"><span class="ws">        </span>super().__init__(iterable, *args, **kwargs)
+<span class="ws">        </span>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">        </span>self.iterable_awaitable = False</pre>
+<pre class="line after"><span class="ws">        </span>if iterable is not None:</pre>
+<pre class="line after"><span class="ws">            </span>if hasattr(iterable, &#34;__anext__&#34;):</pre>
+<pre class="line after"><span class="ws">                </span>self.iterable_next = iterable.__anext__</pre>
+<pre class="line after"><span class="ws">                </span>self.iterable_awaitable = True</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239894400">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py"</cite>,
+      line <em class="line">1096</em>,
+      in <code class="function">__init__</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span># mark fixed positions as negative</pre>
+<pre class="line before"><span class="ws">            </span>self.pos = self._get_free_pos(self) if position is None else -position</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">        </span>if not gui:</pre>
+<pre class="line before"><span class="ws">            </span># Initialize the screen printer</pre>
+<pre class="line current"><span class="ws">            </span>self.sp = self.status_printer(self.fp)
+<span class="ws">            </span>          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">            </span>if delay &lt;= 0:</pre>
+<pre class="line after"><span class="ws">                </span>self.refresh(lock_args=self.lock_args)</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">        </span># Init the time counter</pre>
+<pre class="line after"><span class="ws">        </span>self.last_print_t = self._time()</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239894544">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py"</cite>,
+      line <em class="line">448</em>,
+      in <code class="function">status_printer</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">        </span>updating may not work (it will print a new line at each refresh).</pre>
+<pre class="line before"><span class="ws">        </span>&#34;&#34;&#34;</pre>
+<pre class="line before"><span class="ws">        </span>fp = file</pre>
+<pre class="line before"><span class="ws">        </span>fp_flush = getattr(fp, &#39;flush&#39;, lambda: None)  # pragma: no cover</pre>
+<pre class="line before"><span class="ws">        </span>if fp in (sys.stderr, sys.stdout):</pre>
+<pre class="line current"><span class="ws">            </span>getattr(sys.stderr, &#39;flush&#39;, lambda: None)()
+<span class="ws">            </span>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">            </span>getattr(sys.stdout, &#39;flush&#39;, lambda: None)()</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">        </span>def fp_write(s):</pre>
+<pre class="line after"><span class="ws">            </span>fp.write(str(s))</pre>
+<pre class="line after"><span class="ws">            </span>fp_flush()</pre></div>
+</div>
+
+<li><div class="exc-divider">During handling of the above exception, another exception occurred:</div>
+<li><div class="frame" id="frame-2616239891808">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">1536</em>,
+      in <code class="function">__call__</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">    </span>) -&gt; cabc.Iterable[bytes]:</pre>
+<pre class="line before"><span class="ws">        </span>&#34;&#34;&#34;The WSGI server calls the Flask application object as the</pre>
+<pre class="line before"><span class="ws">        </span>WSGI application. This calls :meth:`wsgi_app`, which can be</pre>
+<pre class="line before"><span class="ws">        </span>wrapped to apply middleware.</pre>
+<pre class="line before"><span class="ws">        </span>&#34;&#34;&#34;</pre>
+<pre class="line current"><span class="ws">        </span>return self.wsgi_app(environ, start_response)
+<span class="ws">        </span>       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239891952">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">1514</em>,
+      in <code class="function">wsgi_app</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span>try:</pre>
+<pre class="line before"><span class="ws">                </span>ctx.push()</pre>
+<pre class="line before"><span class="ws">                </span>response = self.full_dispatch_request()</pre>
+<pre class="line before"><span class="ws">            </span>except Exception as e:</pre>
+<pre class="line before"><span class="ws">                </span>error = e</pre>
+<pre class="line current"><span class="ws">                </span>response = self.handle_exception(e)
+<span class="ws">                </span>           ^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">            </span>except:</pre>
+<pre class="line after"><span class="ws">                </span>error = sys.exc_info()[1]</pre>
+<pre class="line after"><span class="ws">                </span>raise</pre>
+<pre class="line after"><span class="ws">            </span>return response(environ, start_response)</pre>
+<pre class="line after"><span class="ws">        </span>finally:</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892240">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">1511</em>,
+      in <code class="function">wsgi_app</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">        </span>ctx = self.request_context(environ)</pre>
+<pre class="line before"><span class="ws">        </span>error: BaseException | None = None</pre>
+<pre class="line before"><span class="ws">        </span>try:</pre>
+<pre class="line before"><span class="ws">            </span>try:</pre>
+<pre class="line before"><span class="ws">                </span>ctx.push()</pre>
+<pre class="line current"><span class="ws">                </span>response = self.full_dispatch_request()
+<span class="ws">                </span>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">            </span>except Exception as e:</pre>
+<pre class="line after"><span class="ws">                </span>error = e</pre>
+<pre class="line after"><span class="ws">                </span>response = self.handle_exception(e)</pre>
+<pre class="line after"><span class="ws">            </span>except:</pre>
+<pre class="line after"><span class="ws">                </span>error = sys.exc_info()[1]</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892384">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">919</em>,
+      in <code class="function">full_dispatch_request</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span>request_started.send(self, _async_wrapper=self.ensure_sync)</pre>
+<pre class="line before"><span class="ws">            </span>rv = self.preprocess_request()</pre>
+<pre class="line before"><span class="ws">            </span>if rv is None:</pre>
+<pre class="line before"><span class="ws">                </span>rv = self.dispatch_request()</pre>
+<pre class="line before"><span class="ws">        </span>except Exception as e:</pre>
+<pre class="line current"><span class="ws">            </span>rv = self.handle_user_exception(e)
+<span class="ws">            </span>     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">        </span>return self.finalize_request(rv)</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">    </span>def finalize_request(</pre>
+<pre class="line after"><span class="ws">        </span>self,</pre>
+<pre class="line after"><span class="ws">        </span>rv: ft.ResponseReturnValue | HTTPException,</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892528">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">917</em>,
+      in <code class="function">full_dispatch_request</code></h4>
+  <div class="source "><pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">        </span>try:</pre>
+<pre class="line before"><span class="ws">            </span>request_started.send(self, _async_wrapper=self.ensure_sync)</pre>
+<pre class="line before"><span class="ws">            </span>rv = self.preprocess_request()</pre>
+<pre class="line before"><span class="ws">            </span>if rv is None:</pre>
+<pre class="line current"><span class="ws">                </span>rv = self.dispatch_request()
+<span class="ws">                </span>     ^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">        </span>except Exception as e:</pre>
+<pre class="line after"><span class="ws">            </span>rv = self.handle_user_exception(e)</pre>
+<pre class="line after"><span class="ws">        </span>return self.finalize_request(rv)</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">    </span>def finalize_request(</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892672">
+  <h4>File <cite class="filename">"C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py"</cite>,
+      line <em class="line">902</em>,
+      in <code class="function">dispatch_request</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span>and req.method == &#34;OPTIONS&#34;</pre>
+<pre class="line before"><span class="ws">        </span>):</pre>
+<pre class="line before"><span class="ws">            </span>return self.make_default_options_response()</pre>
+<pre class="line before"><span class="ws">        </span># otherwise dispatch to the handler for that endpoint</pre>
+<pre class="line before"><span class="ws">        </span>view_args: dict[str, t.Any] = req.view_args  # type: ignore[assignment]</pre>
+<pre class="line current"><span class="ws">        </span>return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+<span class="ws">        </span>       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws">    </span>def full_dispatch_request(self) -&gt; Response:</pre>
+<pre class="line after"><span class="ws">        </span>&#34;&#34;&#34;Dispatches the request and on top of that performs request</pre>
+<pre class="line after"><span class="ws">        </span>pre and postprocessing as well as HTTP exception catching and</pre>
+<pre class="line after"><span class="ws">        </span>error handling.</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892816">
+  <h4>File <cite class="filename">"C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py"</cite>,
+      line <em class="line">272</em>,
+      in <code class="function">train_models</code></h4>
+  <div class="source "><pre class="line before"><span class="ws">            </span>&#39;risk_thresholds&#39;: train_result[&#39;risk_thresholds&#39;],</pre>
+<pre class="line before"><span class="ws">            </span>&#39;total_time&#39;: train_result.get(&#39;total_time&#39;, 0)</pre>
+<pre class="line before"><span class="ws">        </span>})</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws">    </span>except Exception as e:</pre>
+<pre class="line current"><span class="ws">        </span>traceback.print_exc()
+<span class="ws">        </span>^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws">        </span>logger.error(f&#34;Training failed: {str(e)}&#34;)</pre>
+<pre class="line after"><span class="ws">        </span>return jsonify({&#39;error&#39;: f&#39;Training failed: {str(e)}&#39;}), 500</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span>@app.route(&#39;/api/results/overview&#39;, methods=[&#39;GET&#39;])</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239892960">
+  <h4>File <cite class="filename">"C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py"</cite>,
+      line <em class="line">180</em>,
+      in <code class="function">print_exc</code></h4>
+  <div class="source library"><pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws"></span># --</pre>
+<pre class="line before"><span class="ws"></span> </pre>
+<pre class="line before"><span class="ws"></span>def print_exc(limit=None, file=None, chain=True):</pre>
+<pre class="line before"><span class="ws">    </span>&#34;&#34;&#34;Shorthand for &#39;print_exception(sys.exception(), limit=limit, file=file, chain=chain)&#39;.&#34;&#34;&#34;</pre>
+<pre class="line current"><span class="ws">    </span>print_exception(sys.exception(), limit=limit, file=file, chain=chain)
+<span class="ws">    </span>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span>def format_exc(limit=None, chain=True):</pre>
+<pre class="line after"><span class="ws">    </span>&#34;&#34;&#34;Like print_exc() but return a string.&#34;&#34;&#34;</pre>
+<pre class="line after"><span class="ws">    </span>return &#34;&#34;.join(format_exception(sys.exception(), limit=limit, chain=chain))</pre>
+<pre class="line after"><span class="ws"></span> </pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239891088">
+  <h4>File <cite class="filename">"C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py"</cite>,
+      line <em class="line">125</em>,
+      in <code class="function">print_exception</code></h4>
+  <div class="source library"><pre class="line before"><span class="ws">    </span>occurred with a caret on the next line indicating the approximate</pre>
+<pre class="line before"><span class="ws">    </span>position of the error.</pre>
+<pre class="line before"><span class="ws">    </span>&#34;&#34;&#34;</pre>
+<pre class="line before"><span class="ws">    </span>value, tb = _parse_value_tb(exc, value, tb)</pre>
+<pre class="line before"><span class="ws">    </span>te = TracebackException(type(value), value, tb, limit=limit, compact=True)</pre>
+<pre class="line current"><span class="ws">    </span>te.print(file=file, chain=chain)
+<span class="ws">    </span>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span>def format_exception(exc, /, value=_sentinel, tb=_sentinel, limit=None, \</pre>
+<pre class="line after"><span class="ws">                     </span>chain=True):</pre>
+<pre class="line after"><span class="ws">    </span>&#34;&#34;&#34;Format a stack trace and the exception information.</pre></div>
+</div>
+
+<li><div class="frame" id="frame-2616239890944">
+  <h4>File <cite class="filename">"C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py"</cite>,
+      line <em class="line">1050</em>,
+      in <code class="function">print</code></h4>
+  <div class="source library"><pre class="line before"><span class="ws">    </span>def print(self, *, file=None, chain=True):</pre>
+<pre class="line before"><span class="ws">        </span>&#34;&#34;&#34;Print the result of self.format(chain=chain) to &#39;file&#39;.&#34;&#34;&#34;</pre>
+<pre class="line before"><span class="ws">        </span>if file is None:</pre>
+<pre class="line before"><span class="ws">            </span>file = sys.stderr</pre>
+<pre class="line before"><span class="ws">        </span>for line in self.format(chain=chain):</pre>
+<pre class="line current"><span class="ws">            </span>print(line, file=file, end=&#34;&#34;)
+<span class="ws">            </span>^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span> </pre>
+<pre class="line after"><span class="ws"></span>_MAX_CANDIDATE_ITEMS = 750</pre>
+<pre class="line after"><span class="ws"></span>_MAX_STRING_SIZE = 40</pre>
+<pre class="line after"><span class="ws"></span>_MOVE_COST = 2</pre></div>
+</div>
+</ul>
+  <blockquote>OSError: [Errno 22] Invalid argument
+</blockquote>
+</div>
+
+<div class="plain">
+    <p>
+      This is the Copy/Paste friendly version of the traceback.
+    </p>
+    <textarea cols="50" rows="10" name="code" readonly>Traceback (most recent call last):
+  File &#34;C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py&#34;, line 230, in train_models
+    shap_values, shap_X, explainer = compute_shap_values(train_result[&#39;rsf&#39;], X)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\OneDrive\Desktop\Intern_task-1\models\explainability.py&#34;, line 92, in compute_shap_values
+    shap_values = explainer.shap_values(shap_X.values, nsamples=25)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\shap\explainers\_kernel.py&#34;, line 267, in shap_values
+    for i in tqdm(range(X.shape[0]), disable=kwargs.get(&#34;silent&#34;, False)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\asyncio.py&#34;, line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py&#34;, line 1096, in __init__
+    self.sp = self.status_printer(self.fp)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py&#34;, line 448, in status_printer
+    getattr(sys.stderr, &#39;flush&#39;, lambda: None)()
+OSError: [Errno 22] Invalid argument
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py&#34;, line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py&#34;, line 272, in train_models
+    traceback.print_exc()
+  File &#34;C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py&#34;, line 180, in print_exc
+    print_exception(sys.exception(), limit=limit, file=file, chain=chain)
+  File &#34;C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py&#34;, line 125, in print_exception
+    te.print(file=file, chain=chain)
+  File &#34;C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py&#34;, line 1050, in print
+    print(line, file=file, end=&#34;&#34;)
+OSError: [Errno 22] Invalid argument
+</textarea>
+</div>
+<div class="explanation">
+  The debugger caught an exception in your WSGI application.  You can now
+  look at the traceback which led to the error.  <span class="nojavascript">
+  If you enable JavaScript you can also use additional features such as code
+  execution (if the evalex feature is enabled), automatic pasting of the
+  exceptions and much more.</span>
+</div>
+      <div class="footer">
+        Brought to you by <strong class="arthur">DON'T PANIC</strong>, your
+        friendly Werkzeug powered traceback interpreter.
+      </div>
+    </div>
+
+    <div class="pin-prompt">
+      <div class="inner">
+        <h3>Console Locked</h3>
+        <p>
+          The console is locked and needs to be unlocked by entering the PIN.
+          You can find the PIN printed out on the standard output of your
+          shell that runs the server.
+        <form>
+          <p>PIN:
+            <input type=text name=pin size=14>
+            <input type=submit name=btn value="Confirm Pin">
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!--
+
+Traceback (most recent call last):
+  File "C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py", line 230, in train_models
+    shap_values, shap_X, explainer = compute_shap_values(train_result['rsf'], X)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\OneDrive\Desktop\Intern_task-1\models\explainability.py", line 92, in compute_shap_values
+    shap_values = explainer.shap_values(shap_X.values, nsamples=25)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\shap\explainers\_kernel.py", line 267, in shap_values
+    for i in tqdm(range(X.shape[0]), disable=kwargs.get("silent", False)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py", line 1096, in __init__
+    self.sp = self.status_printer(self.fp)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\tqdm\std.py", line 448, in status_printer
+    getattr(sys.stderr, 'flush', lambda: None)()
+OSError: [Errno 22] Invalid argument
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\harsh\OneDrive\Desktop\Intern_task-1\app.py", line 272, in train_models
+    traceback.print_exc()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py", line 180, in print_exc
+    print_exception(sys.exception(), limit=limit, file=file, chain=chain)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py", line 125, in print_exception
+    te.print(file=file, chain=chain)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\traceback.py", line 1050, in print
+    print(line, file=file, end="")
+OSError: [Errno 22] Invalid argument
+
+
+-->
